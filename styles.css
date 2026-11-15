@@ -1,0 +1,92 @@
+/* Section label inside the first row of a group, like Obsidian's muted headings. */
+.islamic-section {
+  margin: 2px 0 6px;
+  font-size: 11px;
+  font-weight: var(--font-semibold, 600);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+.islamic-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.islamic-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.islamic-title {
+  font-size: var(--font-ui-medium, 15px);
+  line-height: 1.35;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.islamic-meta {
+  margin-top: 2px;
+  font-size: var(--font-ui-smaller, 12px);
+  line-height: 1.35;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-item.is-info .islamic-title {
+  color: var(--text-muted);
+}
+
+.islamic-arabic,
+.islamic-arabic-text {
+  font-family: var(
+    --islamic-font-family,
+    "Amiri Quran",
+    "KFGQPC Uthmanic Script HAFS",
+    "Scheherazade New",
+    "Noto Naskh Arabic",
+    "Geeza Pro",
+    "Traditional Arabic",
+    serif
+  );
+}
+
+.islamic-arabic {
+  flex: 0 0 auto;
+  font-size: 1.35em;
+  line-height: 1.5;
+  color: var(--text-accent);
+  direction: rtl;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.islamic-arabic.is-snippet {
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Quoted Arabic in reading view. */
+.islamic-arabic-text {
+  font-size: 1.5em;
+  line-height: 2;
+}
+
+/* Callout types written by the plugin. */
+.callout[data-callout="quran"] {
+  --callout-color: 38, 166, 154;
+  --callout-icon: lucide-book-open;
+}
+
+.callout[data-callout="hadith"] {
+  --callout-color: 121, 134, 203;
+  --callout-icon: lucide-scroll-text;
+}

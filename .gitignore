@@ -1,0 +1,9 @@
+node_modules/
+main.js
+*.map
+.DS_Store
+dist/
+*.zip
+.hotreload
+data.json
+cache.json
