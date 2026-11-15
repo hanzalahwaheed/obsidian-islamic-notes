@@ -1,9 +1,10 @@
 {
   "id": "islamic-notes",
   "name": "Islamic Notes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.4.0",
-  "description": "Insert Qur'an ayat, hadith and Arabic honorifics into your notes with a slash command.",
-  "author": "",
-  "isDesktopOnly": false
+  "description": "Insert Quran ayat, hadith and Arabic honorifics into your notes with a slash command.",
+  "author": "Hanzalah Waheed",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/hanzalahwaheed"
 }

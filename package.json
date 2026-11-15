@@ -1,7 +1,7 @@
 {
   "name": "obsidian-islamic-notes",
-  "version": "0.2.0",
-  "description": "Insert Qur'an ayat, hadith and Arabic honorifics into your notes with a slash command.",
+  "version": "0.2.1",
+  "description": "Insert Quran ayat, hadith and Arabic honorifics into your notes with a slash command.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -21,5 +21,10 @@
     "obsidian": "latest",
     "tslib": "^2.8.1",
     "typescript": "^5.7.2"
+  },
+  "author": "Hanzalah Waheed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanzalahwaheed/obsidian-islamic-notes.git"
   }
 }

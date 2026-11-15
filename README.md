@@ -45,14 +45,27 @@ The plugin styles the `quran` and `hadith` callout types. In settings you can ch
 
 Open the command palette and run **Islamic Notes: Insert Qur'an ayah**, **Insert hadith** or **Insert honorific**. They show the same list as the slash menu.
 
-## Where the text comes from
+## Network use
 
-- Qur'an text: [AlQuran Cloud](https://alquran.cloud/api).
-- Hadith text: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api), served by jsDelivr.
+The first time you look up a text, the plugin needs the internet. It contacts two services:
 
-The plugin downloads a text the first time you use it, then saves it in `cache.json` in the plugin folder. After that the text works offline. This means the first lookup of each surah or hadith needs an internet connection. You can clear the saved texts in settings.
+| Service | Used for | What the plugin sends |
+| --- | --- | --- |
+| [AlQuran Cloud](https://alquran.cloud) (`api.alquran.cloud`) | Qur'an text and translations | The surah number and the translation id, for example `/v1/surah/2/en.sahih` |
+| [jsDelivr](https://www.jsdelivr.com) (`cdn.jsdelivr.net`), which serves the [hadith-api](https://github.com/fawazahmed0/hadith-api) data | Hadith text | The book and the number, for example `eng-bukhari/1.json` |
 
-Check any text that matters for study or teaching against a printed mushaf or a trusted hadith source. The source data comes from volunteers, and some entries are incomplete (for example, a few Bukhari entries end early).
+- No account, key or payment is needed.
+- The plugin sends no note content and no personal data. It has no telemetry and no ads.
+- Like any web request, the two services can see your IP address.
+- The plugin saves each downloaded text in `cache.json` in its own folder. After that, the same text works offline. You can clear the saved texts in settings.
+
+## Credits and copyright
+
+- **Qur'an text:** from AlQuran Cloud. Its [Credits page](https://alquran.cloud/credits) lists the sources of the texts. The plugin shows the text as received, with one exception: the source adds the Bismillah to the front of ayah 1 in most surahs, and the plugin removes it because it is not part of that ayah.
+- **Qur'an translations:** the AlQuran Cloud terms say that translations remain the copyright of their translators. The plugin writes the translator's name under each inserted translation. Use translations for personal study. If you republish one, follow the terms of its translator.
+- **Hadith:** from [hadith-api](https://github.com/fawazahmed0/hadith-api) by fawazahmed0, which uses the Unlicense. The collections and translations come from their original authors. See that repository for the sources.
+- **Accuracy:** the source data comes from volunteers, and some entries are incomplete (for example, English Bukhari 1 ends early). Check any text that matters for study or teaching against a printed mushaf or a trusted hadith source.
+- This plugin is not affiliated with or endorsed by Obsidian.
 
 ## Honorifics
 
@@ -98,6 +111,10 @@ Check any text that matters for study or teaching against a printed mushaf or a 
 
 - Quoted Arabic gets right-to-left direction in reading view. In editing view, direction depends on how Obsidian lays out the line.
 - The `/` menu opens at the start of a line or after a space. Insertion inside a list item moves the block to the start of the next line.
+
+## License
+
+[MIT](LICENSE).
 
 ## Development
 
