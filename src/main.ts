@@ -64,7 +64,7 @@ export default class IslamicNotesPlugin extends Plugin {
   applyFont(): void {
     const font = this.settings.arabicFont.trim();
     if (font) {
-      document.body.style.setProperty("--islamic-font-family", font);
+      document.body.setCssProps({ "--islamic-font-family": font });
     } else {
       document.body.style.removeProperty("--islamic-font-family");
     }
