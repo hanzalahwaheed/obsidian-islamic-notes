@@ -2,6 +2,8 @@
 
 An Obsidian plugin that inserts Qur'an ayat, hadith and Arabic honorifics into your notes with a slash command.
 
+![Type / in a note to insert an honorific, Sahih al-Bukhari 1 and Ayat al-Kursi](docs/demo.gif)
+
 Type `/` in the editor. A menu opens. Keep typing, then press Enter.
 
 | You type | You get |
