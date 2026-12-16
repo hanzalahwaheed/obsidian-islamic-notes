@@ -63,7 +63,7 @@ export interface QuranQuery {
 const RANGE = String.raw`(?:\s*(?:-|–|—|to)\s*(\d{1,3}))?`;
 const NUM_AYAH = new RegExp(String.raw`^(\d{1,3})\s*(?:[:.]|\s)\s*(\d{1,3})${RANGE}$`);
 const NAME_NUM_AYAH = new RegExp(
-  String.raw`^([a-z'’\-\s]*[a-z'’\-])\s+(\d{1,3})\s*[:.]\s*(\d{1,3})${RANGE}$`,
+  String.raw`^([a-z'’\s-]*[a-z'’-])\s+(\d{1,3})\s*[:.]\s*(\d{1,3})${RANGE}$`,
   "i",
 );
 const NAME_AYAH = new RegExp(
@@ -121,7 +121,7 @@ export function parseHadithQuery(rest: string): HadithQuery {
   const text = rest.trim();
   if (!text) return { books: BOOKS };
 
-  const m = /^([a-z'’\-\s]*[a-z'’\-])\s*[:#.]?\s*(\d{1,5})$/i.exec(text);
+  const m = /^([a-z'’\s-]*[a-z'’-])\s*[:#.]?\s*(\d{1,5})$/i.exec(text);
   if (m) return { books: findBooks(m[1]), number: Number(m[2]) };
   return { books: findBooks(text) };
 }

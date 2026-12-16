@@ -1,10 +1,11 @@
 {
   "name": "obsidian-islamic-notes",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Insert Quran ayat, hadith and Arabic honorifics into your notes with a slash command.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
+    "lint": "eslint .",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
   },
   "keywords": [
@@ -15,12 +16,17 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/node": "^22.10.2",
-    "builtin-modules": "^4.0.0",
     "esbuild": "^0.24.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "globals": "^17.15.0",
+    "jiti": "^2.7.0",
     "obsidian": "latest",
     "tslib": "^2.8.1",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.76.0"
   },
   "author": "Hanzalah Waheed",
   "repository": {

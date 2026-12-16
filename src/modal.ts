@@ -37,7 +37,7 @@ export class InsertModal extends SuggestModal<Suggestion> {
   }
 
   onOpen(): void {
-    super.onOpen();
+    void super.onOpen();
     if (this.inputEl.value) this.inputEl.dispatchEvent(new Event("input"));
   }
 

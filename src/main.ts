@@ -10,6 +10,7 @@ const LETTERS = /\p{L}/gu;
 export default class IslamicNotesPlugin extends Plugin {
   settings: Settings = { ...DEFAULT_SETTINGS };
   cache!: PersistentCache;
+  private fontDocs = new Set<Document>();
 
   async onload(): Promise<void> {
     await this.loadSettings();
@@ -40,12 +41,25 @@ export default class IslamicNotesPlugin extends Plugin {
     });
 
     this.registerMarkdownPostProcessor((el) => this.alignArabic(el));
+    this.fontDocs.add(activeDocument);
+    this.registerEvent(
+      this.app.workspace.on("window-open", (_workspaceWindow, win) => {
+        this.fontDocs.add(win.document);
+        this.applyFont();
+      }),
+    );
+    this.registerEvent(
+      this.app.workspace.on("window-close", (_workspaceWindow, win) => {
+        this.fontDocs.delete(win.document);
+      }),
+    );
     this.applyFont();
   }
 
-  async onunload(): Promise<void> {
-    document.body.style.removeProperty("--islamic-font-family");
-    await this.cache.flush();
+  onunload(): void {
+    this.fontDocs.forEach((doc) => doc.body.setCssProps({ "--islamic-font-family": "" }));
+    this.fontDocs.clear();
+    void this.cache.flush();
   }
 
   /** In reading view, sets right-to-left direction on quoted paragraphs that are mostly Arabic. */
@@ -63,15 +77,11 @@ export default class IslamicNotesPlugin extends Plugin {
 
   applyFont(): void {
     const font = this.settings.arabicFont.trim();
-    if (font) {
-      document.body.setCssProps({ "--islamic-font-family": font });
-    } else {
-      document.body.style.removeProperty("--islamic-font-family");
-    }
+    this.fontDocs.forEach((doc) => doc.body.setCssProps({ "--islamic-font-family": font }));
   }
 
   async loadSettings(): Promise<void> {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<Settings> | null);
   }
 
   async saveSettings(): Promise<void> {

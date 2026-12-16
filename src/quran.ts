@@ -53,7 +53,7 @@ async function loadEdition(
 
   const texts: string[] = [];
   for (const ayah of body.data.ayahs) {
-    texts[ayah.numberInSurah - 1] = ayah.text.replace(/﻿/g, "").trim();
+    texts[ayah.numberInSurah - 1] = ayah.text.replace(/\uFEFF/g, "").trim();
   }
   if (edition === ARABIC_EDITION && surah !== 1 && surah !== 9 && texts[0]) {
     texts[0] = stripBismillah(texts[0]);

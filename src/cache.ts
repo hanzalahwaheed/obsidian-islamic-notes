@@ -17,7 +17,7 @@ export class PersistentCache implements Cache {
   async load(): Promise<void> {
     try {
       if (await this.adapter.exists(this.path)) {
-        this.data = JSON.parse(await this.adapter.read(this.path));
+        this.data = JSON.parse(await this.adapter.read(this.path)) as Record<string, unknown>;
       }
     } catch {
       this.data = {};
